@@ -500,15 +500,30 @@ body:has(.journey) {
 
 /* الجوال: الصورة فوق والكلام تحت */
 @media (max-width: 650px) {
-    .messages { padding: 24px 8px; }
-
-    .slide {
-        height: 640px;
-        grid-template-columns: 100%;
-        grid-template-rows: 300px minmax(0, 1fr);
+     .landscape .img img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 3 / 4;
+        object-fit: contain;
     }
 
-    .message { padding: 14px; }
+    /* صور الرحلة */
+    .journey .photo img { object-fit: contain; }
+
+    /* صور الرسائل */
+    .messages .slide {
+        height: auto;
+        grid-template-columns: 100%;
+        grid-template-rows: auto 340px;
+    }
+
+    .messages .slide img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 3 / 4;
+        object-fit: contain;
+        background: #6d2c36;
+    }
 }
 /* End Message */
 
