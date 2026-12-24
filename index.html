@@ -433,10 +433,16 @@ $('close').addEventListener('click', () => $('result').hidden = true);
             roll();
         });
  
-        document.getElementById('spin-close').addEventListener('click', () => {
-            clearTimeout(spinTimer);
-            spin.hidden = true;
-        });
+      button.addEventListener('click', () => {
+    events.forEach((e) => document.removeEventListener(e, firstTouch));
+    if (!song.paused) {
+        song.pause();
+        return;
+    }
+    song.play().catch(() => {
+        alert('الأغنية ما اشتغلت، تأكد من الرابط: ' + song.src);
+    });
+});
  
         const heroImages = document.querySelectorAll('.landscape .img img');
         let heroIndex = 0;
