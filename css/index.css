@@ -137,7 +137,7 @@ body {
     width: 82%;
 }
  
-
+ 
 @media (max-width: 1365px), (orientation: portrait) {
     .landscape {
         flex-direction: column;
@@ -173,34 +173,34 @@ body {
         line-height: 1.9;
     }
 }
-
+ 
 .landscape .img {
     display: grid;
     grid-template: 100% / 100%;     /* كل الصور فوق بعض */
 }
-
+ 
 .landscape .img img {
     grid-area: 1 / 1;
     min-height: 0;
     opacity: 0;
     transition: opacity 1.5s ease;
 }
-
+ 
 .landscape .img img.current { opacity: 1; }
-
+ 
 @media (max-width: 1365px), (orientation: portrait) {
     .landscape .img { grid-template-rows: auto; }
-
+ 
     .landscape .img img {
         justify-self: center;
         aspect-ratio: 3 / 4;        /* كل الصور بنفس المقاس */
     }
 }
-
+ 
 /* end landscape */
-
+ 
 /* Start Journey */
-
+ 
 .line {
     width: 90%;
     background-color: #C5A059;
@@ -208,7 +208,7 @@ body {
     margin: 350px auto 20px;
 }
 .journey, .journey * { box-sizing: border-box; }
-
+ 
 .journey {
     max-width: 1000px;
     margin: 0 auto;
@@ -217,21 +217,21 @@ body {
     color: #2b2222;
     direction: rtl;
 }
-
+ 
 .journey header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 16px;
 }
-
+ 
 .journey h2 {
     margin: 0;
     color: #5A0E1B;
     font-size: clamp(26px, 5vw, 44px);
     font-weight: 400;
 }
-
+ 
 .journey .tooth {
     width: clamp(60px, 12vw, 110px);
     fill: none;
@@ -240,7 +240,7 @@ body {
     stroke-linecap: round;
     stroke-linejoin: round;
 }
-
+ 
 /* الخط الزمني */
 .journey .timeline {
     position: relative;
@@ -249,7 +249,7 @@ body {
     padding: 0;
     direction: ltr;
 }
-
+ 
 .journey .timeline::before {
     content: "";
     position: absolute;
@@ -259,7 +259,7 @@ body {
     width: 2px;
     background: #C5A059;
 }
-
+ 
 .journey .step {
     position: relative;
     display: grid;
@@ -268,7 +268,7 @@ body {
     align-items: center;
     padding: 25px 0;
 }
-
+ 
 /* النقطة على الخط */
 .journey .step::after {
     content: "";
@@ -281,21 +281,21 @@ body {
     background: #C5A059;
     transform: translate(-50%, -50%);
 }
-
+ 
 .journey .photo { grid-column: 2; grid-row: 1; justify-self: start; }
 .journey .story { grid-column: 1; grid-row: 1; justify-self: end; }
 .journey .step:nth-child(even) .photo { grid-column: 1; justify-self: end; }
 .journey .step:nth-child(even) .story { grid-column: 2; justify-self: start; }
-
+ 
 .journey .photo {
     width: 100%;
     max-width: 260px;
     margin: 0;
     text-align: center;
 }
-
+ 
 .journey .photo.wide { max-width: 360px; }
-
+ 
 .journey .photo img {
     display: block;
     width: 100%;
@@ -303,15 +303,15 @@ body {
     object-fit: cover;
     background: #d6d0c7;   /* يبان مكان الصورة وهي فاضية */
 }
-
+ 
 .journey .photo.wide img { aspect-ratio: 8 / 5; }
-
-
+ 
+ 
 .journey figcaption {
     margin-top: 6px;
     font-size: 17px;
 }
-
+ 
 .journey .story {
     direction: rtl;
     text-align: center;
@@ -319,40 +319,40 @@ body {
     font-size: clamp(17px, 2.4vw, 23px);
     line-height: 1.9;
 }
-
+ 
 /* الظهور التدريجي عند النزول */
 .journey.animate .reveal {
     opacity: 0;
     translate: 0 50px;
     transition: opacity 1s ease, translate 1s ease;
 }
-
+ 
 .journey.animate .story { transition-delay: 0.35s; }
-
+ 
 .journey.animate .reveal.show {
     opacity: 1;
     translate: 0 0;
 }
-
+ 
 /* الجوال: الخط على اليمين، والصورة فوق الكلام */
 @media (max-width: 650px) {
     .journey .timeline::before { left: auto; right: 7px; }
-
+ 
     .journey .step {
         grid-template-columns: 1fr;
         row-gap: 14px;
         padding-right: 36px;
     }
-
+ 
     .journey .step::after { left: auto; right: 0; transform: translateY(-50%); }
-
+ 
     .journey .step .photo,
     .journey .step:nth-child(even) .photo { grid-column: 1; grid-row: 1; justify-self: center; }
-
+ 
     .journey .step .story,
     .journey .step:nth-child(even) .story { grid-column: 1; grid-row: 2; justify-self: center; }
 }
-
+ 
 .journey h2 bdi { white-space: nowrap; }
 body:has(.journey) {
     margin: 0;
@@ -367,7 +367,7 @@ body:has(.journey) {
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' fill='none' stroke='%23C5A059' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' opacity='0.3'%3E%3Cpath transform='translate(20 25) rotate(-12 25 25) scale(.5)' d='M50 34C40 26 25 29 27 45c1 9 5 12 7 22 2 11 4 20 9 19 5-2 2-18 7-18s2 16 7 18c5 1 7-8 9-19 2-10 6-13 7-22 2-16-13-19-23-11Z'/%3E%3Cpath d='M160 40v18M151 49h18M60 160v12M54 166h12'/%3E%3Ccircle cx='110' cy='110' r='2.5'/%3E%3Ccircle cx='195' cy='125' r='1.5'/%3E%3Cpath transform='translate(130 135) rotate(14 25 25) scale(.4)' d='M50 34C40 26 25 29 27 45c1 9 5 12 7 22 2 11 4 20 9 19 5-2 2-18 7-18s2 16 7 18c5 1 7-8 9-19 2-10 6-13 7-22 2-16-13-19-23-11Z'/%3E%3C/svg%3E");
     background-repeat: no-repeat, no-repeat, no-repeat, repeat;
 }
-
+ 
 /* إطار للصور */
 .journey .photo img {
     padding: 8px;
@@ -376,13 +376,13 @@ body:has(.journey) {
     box-shadow: 0 10px 25px rgba(90,14,27,0.12);
 }
 /* End Journey */
-
+ 
 /* Start Message */
 .messages {
     padding: 40px 16px;
     direction: rtl;
 }
-
+ 
 .messages h2 {
     width: 96vw;
     margin-inline: calc(50% - 48vw);
@@ -390,7 +390,7 @@ body:has(.journey) {
     color: #6B1221;
     font-size: clamp(20px, 3.5vw, 32px);
 }
-
+ 
 /* الخط والقلب */
 .messages .divider {
     display: flex;
@@ -399,7 +399,7 @@ body:has(.journey) {
     margin-inline: calc(50% - 48vw);
     margin-bottom: 40px;
 }
-
+ 
 .messages .divider::before,
 .messages .divider::after {
     content: "";
@@ -407,14 +407,14 @@ body:has(.journey) {
     height: 2px;
     background: #C5A059;
 }
-
+ 
 .messages .divider svg {
     width: 50px;
     fill: none;
     stroke: #C5A059;
     stroke-width: 1.5;
 }
-
+ 
 /* السلايدر */
 .slider {
     display: flex;
@@ -423,14 +423,14 @@ body:has(.journey) {
     max-width: 1000px;
     margin: 0 auto;
 }
-
+ 
 .slides {
     display: grid;              /* كل الشرائح فوق بعض */
     flex: 1;
     min-width: 0;
     overflow: hidden;
 }
-
+ 
 .slide {
     grid-area: 1 / 1;
     display: grid;
@@ -444,12 +444,12 @@ body:has(.journey) {
     visibility: hidden;
     transition: opacity 0.7s ease, translate 0.7s ease, visibility 0.7s;
 }
-
+ 
 .slide.active {
     opacity: 1;
     visibility: visible;
 }
-
+ 
 .slide img {
     width: 100%;
     height: 100%;
@@ -460,7 +460,7 @@ body:has(.journey) {
     background: #d6d0c7;
     border-radius: 14px;
 }
-
+ 
 .message {
     display: flex;
     flex-direction: column;
@@ -474,12 +474,12 @@ body:has(.journey) {
     scrollbar-width: thin;
     scrollbar-color: #C5A059 transparent;
 }
-
+ 
 .message p {
     margin: auto 0;             /* القصيرة تجي بالنص */
     white-space: pre-line;      /* يحافظ على أسطر الرسالة */
 }
-
+ 
 .arrow {
     flex: none;
     background: none;
@@ -492,14 +492,12 @@ body:has(.journey) {
     cursor: pointer;
     transition: color 0.2s, scale 0.2s;
 }
-
+ 
 .arrow:hover {
     color: #6B1221;
     scale: 1.15;
 }
-
-/* الجوال: الصورة فوق والكلام تحت */
-@media (max-width: 650px) {
+ @media (max-width: 650px) {
     /* صور البداية */
     .landscape .img img {
         width: 100%;
@@ -526,28 +524,29 @@ body:has(.journey) {
         background: #6d2c36;
     }
 }
+/* الجوال: الصورة فوق والكلام تحت */
 @media (max-width: 650px) {
     .messages { padding: 24px 8px; }
-
+ 
     .slide {
         height: 640px;
         grid-template-columns: 100%;
         grid-template-rows: 300px minmax(0, 1fr);
     }
-
+ 
     .message { padding: 14px; }
 }
 /* End Message */
-
+ 
 /* Start Quiz */
 /* من اليمين لليسار */
 .quiz, .result { direction: rtl; }
-
+ 
 .quiz {
     min-height: 100vh;
     padding: 40px 20px;
 }
-
+ 
 .quiz h2 {
     margin: 0;
     color: #6B1221;
@@ -555,7 +554,7 @@ body:has(.journey) {
     font-weight: 400;
     text-align: right;
 }
-
+ 
 /* الخط والأيقونة */
 .quiz-divider {
     display: flex;
@@ -563,7 +562,7 @@ body:has(.journey) {
     gap: 6px;
     margin-bottom: 70px;
 }
-
+ 
 .quiz-divider::before,
 .quiz-divider::after {
     content: "";
@@ -571,7 +570,7 @@ body:has(.journey) {
     height: 2px;
     background: #C5A059;
 }
-
+ 
 .quiz-divider svg {
     width: 66px;
     fill: none;
@@ -580,7 +579,7 @@ body:has(.journey) {
     stroke-linecap: round;
     stroke-linejoin: round;
 }
-
+ 
 /* مربع الأسئلة */
 .quiz-card {
     display: flex;
@@ -591,25 +590,25 @@ body:has(.journey) {
     background: #fff;
     box-shadow: 0 1px 5px rgba(0,0,0,0.25);
 }
-
+ 
 .progress {
     height: 8px;
     background: #D3CFC9;
 }
-
+ 
 .progress span {
     display: block;
     height: 100%;
     background: #C5A059;
     transition: width 0.4s ease;
 }
-
+ 
 #counter {
     margin: 8px 16px;
     font-size: 17px;
     text-align: right;
 }
-
+ 
 #question {
     margin: 18px 24px 34px;
     color: #5A0E1B;
@@ -617,7 +616,7 @@ body:has(.journey) {
     font-weight: 400;
     text-align: right;
 }
-
+ 
 #answers {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -625,7 +624,7 @@ body:has(.journey) {
     gap: 34px 20px;
     padding: 0 16px;
 }
-
+ 
 .answer {
     direction: rtl;
     background: none;
@@ -639,29 +638,29 @@ body:has(.journey) {
     cursor: pointer;
     transition: background-color 0.2s, color 0.2s, transform 0.2s;
 }
-
+ 
 /* الهوفر على الجواب */
 .answer:hover:not(:disabled) {
     background: #C5A059;
     color: #fff;
     transform: translateY(-3px);
 }
-
+ 
 .answer:disabled { cursor: default; }
-
+ 
 /* أخضر للصح وأحمر للخطأ */
 .answer.correct {
     background: #2E7D32;
     border-color: #2E7D32;
     color: #fff;
 }
-
+ 
 .answer.wrong {
     background: #C62828;
     border-color: #C62828;
     color: #fff;
 }
-
+ 
 #feedback {
     min-height: 36px;
     margin: 24px 16px 4px;
@@ -669,7 +668,7 @@ body:has(.journey) {
     font-size: 23px;
     text-align: center;
 }
-
+ 
 /* زر التالي ذهبي */
 #next {
     align-self: flex-end;
@@ -683,11 +682,11 @@ body:has(.journey) {
     font-size: 18px;
     cursor: pointer;
 }
-
+ 
 #next:hover:not(:disabled) { background: #AD8A46; }
-
+ 
 #next:disabled { opacity: 0.6; cursor: default; }
-
+ 
 /* النتيجة في نص الشاشة */
 .result {
     position: fixed;
@@ -698,9 +697,9 @@ body:has(.journey) {
     padding: 20px;
     background: rgba(0,0,0,0.45);
 }
-
+ 
 .result[hidden] { display: none; }
-
+ 
 .result-box {
     width: 100%;
     max-width: 420px;
@@ -711,10 +710,10 @@ body:has(.journey) {
     text-align: center;
     font-size: 24px;
 }
-
+ 
 #score { font-size: 34px; margin-top: 0; }
 .result-box { position: relative; }
-
+ 
 #close {
     position: absolute;
     top: 6px;
@@ -726,7 +725,7 @@ body:has(.journey) {
     line-height: 1;
     cursor: pointer;
 }
-
+ 
 #close:hover { color: #C5A059; }
 /* End Quiz */
 /* Start Guess */
@@ -734,7 +733,7 @@ body:has(.journey) {
     direction: rtl;
     padding: 40px 20px 30px;
 }
-
+ 
 .gift h2 {
     margin: 0;
     color: #6B1221;
@@ -742,7 +741,7 @@ body:has(.journey) {
     font-weight: 400;
     text-align: right;
 }
-
+ 
 /* الخط والهدية */
 .gift-divider {
     display: flex;
@@ -750,7 +749,7 @@ body:has(.journey) {
     gap: 6px;
     margin-bottom: 90px;
 }
-
+ 
 .gift-divider::before,
 .gift-divider::after {
     content: "";
@@ -758,23 +757,23 @@ body:has(.journey) {
     height: 2px;
     background: #C5A059;
 }
-
+ 
 .gift-divider svg {
     width: 60px;
     fill: #C5A059;
 }
-
+ 
 .gift-divider .bow {
     fill: none;
     stroke: #C5A059;
     stroke-width: 4;
 }
-
+ 
 .gift-divider text {
     fill: #F5EFE6;
     font-size: 32px;
 }
-
+ 
 /* مربع الكتابة */
 .guess {
     display: flex;
@@ -786,7 +785,7 @@ body:has(.journey) {
     background: #DDD6CD;
     border-radius: 10px;
 }
-
+ 
 .guess input {
     flex: 1;
     min-width: 0;
@@ -798,14 +797,14 @@ body:has(.journey) {
     color: #3a2a2a;
     text-align: right;
 }
-
+ 
 .guess input::placeholder { color: #9d978f; }
-
+ 
 /* الكلام يختفي لما تضغط على المربع */
 .guess input:focus::placeholder { color: transparent; }
-
+ 
 .guess:focus-within { box-shadow: 0 0 0 2px #C5A059; }
-
+ 
 .guess button {
     flex: none;
     min-width: 70px;
@@ -819,13 +818,13 @@ body:has(.journey) {
     cursor: pointer;
     transition: background-color 0.2s, transform 0.2s;
 }
-
+ 
 /* الهوفر على الزر */
 .guess button:hover {
     background: #5A0E1B;
     transform: translateY(-2px);
 }
-
+ 
 /* الرسالة والسهم */
 .reply {
     max-width: 640px;
@@ -835,23 +834,125 @@ body:has(.journey) {
     font-size: clamp(20px, 3.5vw, 28px);
     animation: appear 0.6s ease;
 }
-
+ 
 .reply[hidden] { display: none; }
-
+ 
 .drawer { color: #A8863F; margin-bottom: 0; }
-
+ 
 .down {
     color: #C5A059;
     font-size: 56px;
     line-height: 1.2;
     animation: bounce 1s ease-in-out infinite;
 }
-
+ 
 @keyframes appear {
     from { opacity: 0; transform: translateY(20px); }
 }
-
+ 
 @keyframes bounce {
     50% { transform: translateY(12px); }
 }
 /* End Guess */
+/* ===== الجوال: الصور تطلع كاملة بدون قص ===== */
+@media (max-width: 650px) {
+    /* صور البداية */
+    .landscape .img img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 3 / 4;
+        object-fit: contain;
+    }
+ 
+    /* صور الرحلة */
+    .journey .photo img { object-fit: contain; }
+ 
+    /* صور الرسائل */
+    .messages .slide {
+        height: auto;
+        grid-template-columns: 100%;
+        grid-template-rows: auto 340px;
+    }
+ 
+    .messages .slide img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 3 / 4;
+        object-fit: contain;
+        background: #6d2c36;
+    }
+}
+ 
+/* ===== لف الصور (الهدية) ===== */
+.spin {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0,0,0,0.65);
+}
+ 
+.spin[hidden] { display: none; }
+ 
+.spin-box {
+    position: relative;
+    width: min(90vw, 380px);
+    max-height: 100%;
+    overflow-y: auto;
+    padding: 48px 16px 16px;
+    background: #E8E4DE;
+    border: 3px solid #C5A059;
+    border-radius: 16px;
+    text-align: center;
+}
+ 
+#spin-close {
+    position: absolute;
+    top: 4px;
+    left: 12px;
+    background: none;
+    border: none;
+    color: #5A0E1B;
+    font-size: 34px;
+    cursor: pointer;
+}
+ 
+.spin-window {
+    height: min(380px, 55vh);
+    overflow: hidden;
+    border-radius: 10px;
+}
+ 
+#spin-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+ 
+#spin-img.roll { animation: roll 0.08s linear; }
+ 
+@keyframes roll {
+    from { transform: translateY(-100%); }
+}
+ 
+/* "شوف الدرج" تطلع بعد ما يوقف اللف */
+.spin-after {
+    visibility: hidden;
+    color: #6B1221;
+    font-size: 26px;
+}
+ 
+.spin-after p { margin: 10px 0 0; }
+ 
+.spin.done .spin-after { visibility: visible; }
+ 
+.spin.done #spin-img { animation: pop 0.6s ease; }
+ 
+@keyframes pop {
+    from { transform: scale(0.4); opacity: 0; }
+}
+ 
