@@ -379,10 +379,7 @@ body:has(.journey) {
 
 /* Start Message */
 .messages {
-    max-width: 1000px;
-    margin: 0 auto;
     padding: 40px 16px;
-    overflow: hidden;
     direction: rtl;
 }
 
@@ -390,27 +387,28 @@ body:has(.journey) {
     width: 96vw;
     margin-inline: calc(50% - 48vw);
     text-align: right;
-    direction: rtl;
     color: #6B1221;
     font-size: clamp(20px, 3.5vw, 32px);
 }
 
 /* الخط والقلب */
-.divider {
+.messages .divider {
     display: flex;
     align-items: center;
+    width: 96vw;
+    margin-inline: calc(50% - 48vw);
     margin-bottom: 40px;
 }
 
-.divider::before,
-.divider::after {
+.messages .divider::before,
+.messages .divider::after {
     content: "";
     flex: 1;
     height: 2px;
     background: #C5A059;
 }
 
-.divider svg {
+.messages .divider svg {
     width: 50px;
     fill: none;
     stroke: #C5A059;
@@ -419,7 +417,7 @@ body:has(.journey) {
 
 /* السلايدر */
 .slider {
-     display: flex;
+    display: flex;
     align-items: center;
     gap: clamp(4px, 3vw, 40px);
     max-width: 1000px;
@@ -427,16 +425,18 @@ body:has(.journey) {
 }
 
 .slides {
-    display: grid;            /* كل الشرائح فوق بعض */
+    display: grid;              /* كل الشرائح فوق بعض */
     flex: 1;
     min-width: 0;
+    overflow: hidden;
 }
 
 .slide {
     grid-area: 1 / 1;
     display: grid;
-    grid-template-columns: 40% 1fr;
-    min-height: 360px;
+    grid-template-columns: 40% minmax(0, 1fr);
+    grid-template-rows: 100%;
+    height: 480px;              /* ارتفاع ثابت لكل البطاقات */
     background: #7E343F;
     border-radius: 14px;
     overflow: hidden;
@@ -453,23 +453,31 @@ body:has(.journey) {
 .slide img {
     width: 100%;
     height: 100%;
+    min-width: 0;
     min-height: 0;
-    object-fit: cover;
+    object-fit: cover;          /* تعبي مكانها بدون تمطيط */
+    object-position: center top;
     background: #d6d0c7;
     border-radius: 14px;
-    contain: size;            /* الصورة ما تغير ارتفاع البطاقة */
 }
 
 .message {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 40px 16px;
-    overflow: hidden;
+    flex-direction: column;
+    min-height: 0;
+    overflow-y: auto;           /* الرسالة الطويلة تتمرر */
+    padding: 20px 28px;
     color: #F5EFE6;
     text-align: center;
-    font-size: clamp(18px, 2.4vw, 24px);
+    font-size: clamp(16px, 1.6vw, 20px);
     line-height: 1.9;
+    scrollbar-width: thin;
+    scrollbar-color: #C5A059 transparent;
+}
+
+.message p {
+    margin: auto 0;             /* القصيرة تجي بالنص */
+    white-space: pre-line;      /* يحافظ على أسطر الرسالة */
 }
 
 .arrow {
@@ -489,28 +497,18 @@ body:has(.journey) {
     color: #6B1221;
     scale: 1.15;
 }
-.messages { overflow: visible; }
-.messages .slides { overflow: hidden; }
-.messages .divider {
-    width: 96vw;
-    margin-inline: calc(50% - 48vw);
-}
+
 /* الجوال: الصورة فوق والكلام تحت */
 @media (max-width: 650px) {
     .messages { padding: 24px 8px; }
 
     .slide {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto 1fr;
+        height: 640px;
+        grid-template-columns: 100%;
+        grid-template-rows: 300px minmax(0, 1fr);
     }
 
-    .slide img {
-        height: auto;
-        aspect-ratio: 3 / 4;
-        contain: none;
-    }
-
-    .message { padding: 20px 14px; }
+    .message { padding: 14px; }
 }
 /* End Message */
 
