@@ -497,33 +497,7 @@ body:has(.journey) {
     color: #6B1221;
     scale: 1.15;
 }
- @media (max-width: 650px) {
-    /* صور البداية */
-    .landscape .img img {
-        width: 100%;
-        height: auto;
-        aspect-ratio: 3 / 4;
-        object-fit: contain;
-    }
-
-    /* صور الرحلة */
-    .journey .photo img { object-fit: contain; }
-
-    /* صور الرسائل */
-    .messages .slide {
-        height: auto;
-        grid-template-columns: 100%;
-        grid-template-rows: auto 340px;
-    }
-
-    .messages .slide img {
-        width: 100%;
-        height: auto;
-        aspect-ratio: 3 / 4;
-        object-fit: contain;
-        background: #6d2c36;
-    }
-}
+ 
 /* الجوال: الصورة فوق والكلام تحت */
 @media (max-width: 650px) {
     .messages { padding: 24px 8px; }
@@ -954,5 +928,62 @@ body:has(.journey) {
  
 @keyframes pop {
     from { transform: scale(0.4); opacity: 0; }
+}
+ 
+/* ===== الأغنية والاحتفال ===== */
+.welcome {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #E8E4DE;
+}
+ 
+#enter {
+    padding: 14px 34px;
+    background: #5A0E1B;
+    color: #F5EFE6;
+    border: 2px solid #C5A059;
+    border-radius: 40px;
+    font-family: "Amiri", serif;
+    font-size: clamp(20px, 5vw, 28px);
+    cursor: pointer;
+    animation: beat 1.2s ease-in-out infinite;
+}
+ 
+@keyframes beat { 50% { transform: scale(1.07); } }
+ 
+/* الزر يضل ظاهر مهما نزلت */
+.music-btn {
+    position: fixed;
+    bottom: 16px;
+    left: 16px;
+    z-index: 200;
+    padding: 8px 18px;
+    background: #5A0E1B;
+    color: #F5EFE6;
+    border: 2px solid #C5A059;
+    border-radius: 30px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    font-family: "Amiri", serif;
+    font-size: 17px;
+    cursor: pointer;
+}
+ 
+.confetti {
+    position: fixed;
+    top: -20px;
+    z-index: 250;
+    width: 9px;
+    height: 15px;
+    pointer-events: none;
+    animation: fall linear both;
+}
+ 
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(720deg); }
 }
  
