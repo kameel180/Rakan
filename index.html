@@ -4,19 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>مبارك مزاولة المهنة🔥🔥</title>
-    <link rel="stylesheet" href="css/index.css?v=4">
+    <link rel="stylesheet" href="css/index.css?v=7">
     <link rel="stylesheet" href="css/normalize.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- شاشة الدخول والأغنية -->
-    <div class="welcome" id="welcome">
-        <button id="enter" type="button">اضغط لفتح المفاجأة 🎉</button>
-    </div>
-    <audio id="song" src="/audio/song.mp4" loop preload="auto" autoplay></audio>
-    <button class="music-btn" id="music-btn" type="button" >🔇 شغل الأغنية</button>
+    <audio id="song" src="audio/song.mp4" loop preload="auto" autoplay></audio>
+<button class="music-btn" id="music-btn" type="button">🔇 شغل الأغنية</button>
     <!--Start Landscape -->
          <div class="landscape">
         <div class="img">
@@ -257,34 +253,43 @@
     (() => {
         const song = document.getElementById('song');
         const button = document.getElementById('music-btn');
-        const welcome = document.getElementById('welcome');
+        const events = ['click', 'touchend', 'keydown'];
  
-        // نص الزر يتبع حالة الأغنية
-        song.addEventListener('play', () => button.textContent = '🔊 وقف الأغنية');
-        song.addEventListener('pause', () => button.textContent = '🔇 شغل الأغنية');
-        button.addEventListener('click', () => song.paused ? song.play() : song.pause());
- 
-        // قصاصات الاحتفال
-        function celebrate() {
-            const colors = ['#C5A059', '#7E343F', '#5A0E1B', '#E5C17A', '#FFFFFF'];
-            for (let i = 0; i < 160; i++) {
-                const piece = document.createElement('span');
-                piece.className = 'confetti';
-                piece.style.left = Math.random() * 100 + '%';
-                piece.style.background = colors[i % colors.length];
-                piece.style.animationDelay = Math.random() * 2 + 's';
-                piece.style.animationDuration = 3 + Math.random() * 3 + 's';
-                piece.addEventListener('animationend', () => piece.remove());
-                document.body.appendChild(piece);
-            }
-        }
- 
-        // المتصفحات تمنع الصوت قبل ما المستخدم يضغط، فنشغله مع زر الدخول
-        document.getElementById('enter').addEventListener('click', () => {
-            welcome.remove();
-            song.play().catch(() => {});
-            celebrate();
+        song.addEventListener('playing', () => {
+            button.textContent = '🔊 وقف الأغنية';
+            events.forEach((e) => document.removeEventListener(e, firstTouch));
         });
+        song.addEventListener('pause', () => button.textContent = '🔇 شغل الأغنية');
+        // لو الرابط غلط أو الملف ناقص
+        song.addEventListener('error', () => button.textContent = '⚠️ ملف الأغنية غير موجود');
+ 
+        const play = () => song.play().catch(() => {});
+ 
+        // لو المتصفح منع التشغيل التلقائي، تشتغل مع أول لمسة في أي مكان
+        function firstTouch(event) {
+            if (!button.contains(event.target)) play();
+        }
+        events.forEach((e) => document.addEventListener(e, firstTouch));
+ 
+        button.addEventListener('click', () => {
+            events.forEach((e) => document.removeEventListener(e, firstTouch));
+            song.paused ? play() : song.pause();
+        });
+ 
+        play();   // محاولة التشغيل التلقائي
+ 
+        // قصاصات الاحتفال أول ما تفتح الصفحة
+        const colors = ['#C5A059', '#7E343F', '#5A0E1B', '#E5C17A', '#FFFFFF'];
+        for (let i = 0; i < 160; i++) {
+            const piece = document.createElement('span');
+            piece.className = 'confetti';
+            piece.style.left = Math.random() * 100 + '%';
+            piece.style.background = colors[i % colors.length];
+            piece.style.animationDelay = Math.random() * 2 + 's';
+            piece.style.animationDuration = 3 + Math.random() * 3 + 's';
+            piece.addEventListener('animationend', () => piece.remove());
+            document.body.appendChild(piece);
+        }
     })();
     </script>
 </body>
@@ -433,16 +438,6 @@ $('close').addEventListener('click', () => $('result').hidden = true);
             roll();
         });
  
-      button.addEventListener('click', () => {
-    events.forEach((e) => document.removeEventListener(e, firstTouch));
-    if (!song.paused) {
-        song.pause();
-        return;
-    }
-    song.play().catch(() => {
-        alert('الأغنية ما اشتغلت، تأكد من الرابط: ' + song.src);
-    });
-});
  
         const heroImages = document.querySelectorAll('.landscape .img img');
         let heroIndex = 0;
@@ -454,4 +449,5 @@ $('close').addEventListener('click', () => $('result').hidden = true);
         }, 3000);
     </script>
 </html>
+ 
  
