@@ -392,56 +392,74 @@
 $('close').addEventListener('click', () => $('result').hidden = true);
         showQuestion();
         // ===== توقع الهدية =====
-        // صور عشوائية تلف (حط روابطك)
-        const spinImages = [
-            "https://i.postimg.cc/kgttm1Bx/9fdacaa5-bd87-4620-9b86-e9973b4e391e-1000x1000-Tr4CB9dtm1Zr-P2f-VQlv-KX3KZ6h-G0yn-Xh-AZ2ry7Ss.webp",
-            "https://i.postimg.cc/W394rgdr/6643.jpg",
-            "https://i.postimg.cc/8kJFWXbG/6db97e96-6130-4ff5-924e-3134cfb467aa-1000x1000-8Fu-Vhq-ERn-Kir-Y8ctx-CZn-F88MZLfypo-Cf-Xoc-MKWd-N.webp",
-            "https://i.postimg.cc/V6w7M0xP/Al-Sheikh-Stores-Apple-Watch-Series-11-GPS-46mm-Aluminium-Case-Rose-Gold-24431846-9818-4cc0-a66d-913.avif",
-            "https://i.postimg.cc/6QW2v9HW/shopping.webp"
-        ];
-        // الصورة الأخيرة اللي تطلع له
-        const giftImage = "https://i.postimg.cc/tgkRQWt3/Whats-App-Image-2026-12-22-at-9-42-39-PM.jpg";
- 
-        // نحمل الصور من البداية عشان ما تعلق وقت اللف
-        [...spinImages, giftImage].forEach((src) => { new Image().src = src; });
- 
-        const form = document.getElementById('form');
-        const input = document.getElementById('guess');
-        const spin = document.getElementById('spin');
-        const spinImg = document.getElementById('spin-img');
-        let spinTimer;
- 
-        form.addEventListener('submit', (event) => {
-            event.preventDefault();
-            if (!input.value.trim()) return;
- 
-            clearTimeout(spinTimer);
-            spin.hidden = false;
-            spin.classList.remove('done');
- 
-            let step = 0;
-            let delay = 80;
- 
-            function roll() {
-                if (step < 30) {
-                    spinImg.src = spinImages[step % spinImages.length];
-                    // نعيد حركة الدخول مع كل صورة
-                    spinImg.classList.remove('roll');
-                    spinImg.offsetWidth;
-                    spinImg.classList.add('roll');
-                    step++;
-                    if (step > 18) delay += 30;   // يبطئ بالأخير
-                    spinTimer = setTimeout(roll, delay);
-                } else {
-                    spinImg.classList.remove('roll');
-                    spinImg.src = giftImage;
-                    spin.classList.add('done');
-                }
-            }
-            roll();
-        });
- 
+       const spinImages = [
+    "https://i.postimg.cc/kgttm1Bx/9fdacaa5-bd87-4620-9b86-e9973b4e391e-1000x1000-Tr4CB9dtm1Zr-P2f-VQlv-KX3KZ6h-G0yn-Xh-AZ2ry7Ss.webp",
+    "https://i.postimg.cc/W394rgdr/6643.jpg",
+    "https://i.postimg.cc/8kJFWXbG/6db97e96-6130-4ff5-924e-3134cfb467aa-1000x1000-8Fu-Vhq-ERn-Kir-Y8ctx-CZn-F88MZLfypo-Cf-Xoc-MKWd-N.webp",
+    "https://i.postimg.cc/V6w7M0xP/Al-Sheikh-Stores-Apple-Watch-Series-11-GPS-46mm-Aluminium-Case-Rose-Gold-24431846-9818-4cc0-a66d-913.avif",
+    "https://i.postimg.cc/6QW2v9HW/shopping.webp"
+];
+const giftImage = "https://i.postimg.cc/tgkRQWt3/Whats-App-Image-2026-12-22-at-9-42-39-PM.jpg";
+
+const form = document.getElementById('form');
+const input = document.getElementById('guess');
+const spin = document.getElementById('spin');
+const spinImg = document.getElementById('spin-img');
+const spinClose = document.getElementById('spin-close');
+let spinTimer;
+
+// تحميل الصور مسبقاً واستبعاد أي رابط يفشل
+const validSpinImages = [];
+[...spinImages].forEach((src) => {
+    const pre = new Image();
+    pre.onload = () => validSpinImages.push(src);
+    pre.onerror = () => console.warn('فشل تحميل صورة الـ spin:', src);
+    pre.src = src;
+});
+
+function closeSpin() {
+    clearTimeout(spinTimer);
+    spin.hidden = true;
+    spin.classList.remove('done');
+    spinImg.classList.remove('roll');
+}
+
+spinClose.addEventListener('click', closeSpin);
+
+// إغلاق عند الضغط على الخلفية الداكنة (اختياري ومريح)
+spin.addEventListener('click', (e) => {
+    if (e.target === spin) closeSpin();
+});
+
+form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!input.value.trim()) return;
+
+    clearTimeout(spinTimer);
+    spin.hidden = false;
+    spin.classList.remove('done');
+
+    const pool = validSpinImages.length ? validSpinImages : spinImages;
+    let step = 0;
+    let delay = 80;
+
+    function roll() {
+        if (step < 30) {
+            spinImg.src = pool[step % pool.length];
+            spinImg.classList.remove('roll');
+            spinImg.offsetWidth;
+            spinImg.classList.add('roll');
+            step++;
+            if (step > 18) delay += 30;
+            spinTimer = setTimeout(roll, delay);
+        } else {
+            spinImg.classList.remove('roll');
+            spinImg.src = giftImage;
+            spin.classList.add('done');
+        }
+    }
+    roll();
+});
  
         const heroImages = document.querySelectorAll('.landscape .img img');
         let heroIndex = 0;
