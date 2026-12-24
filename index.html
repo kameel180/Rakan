@@ -254,6 +254,8 @@
         const song = document.getElementById('song');
         const button = document.getElementById('music-btn');
         const events = ['click', 'touchend', 'keydown'];
+        const welcome = document.getElementById('welcome');
+
  
         song.addEventListener('playing', () => {
             button.textContent = '🔊 وقف الأغنية';
@@ -290,6 +292,12 @@
             piece.addEventListener('animationend', () => piece.remove());
             document.body.appendChild(piece);
         }
+    })();
+        document.getElementById('enter').addEventListener('click', () => {
+            welcome.remove();
+            song.play().catch(() => {});
+            celebrate();
+        });
     })();
     </script>
 </body>
