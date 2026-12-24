@@ -4,13 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>مبارك مزاولة المهنة🔥🔥</title>
-    <link rel="stylesheet" href="css/index.css?v=3">
+    <link rel="stylesheet" href="css/index.css?v=4">
     <link rel="stylesheet" href="css/normalize.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 </head>
 <body>
+    <!-- شاشة الدخول والأغنية -->
+    <div class="welcome" id="welcome">
+        <button id="enter" type="button">اضغط لفتح المفاجأة 🎉</button>
+    </div>
+    <audio id="song" src="https://youtu.be/r2u4h465vTw" loop preload="auto"></audio>
+    <button class="music-btn" id="music-btn" type="button">🔇 شغل الأغنية</button>
     <!--Start Landscape -->
          <div class="landscape">
         <div class="img">
@@ -247,6 +253,40 @@
         </div>
     </section>
     <!-- End Guess -->
+    <script>
+    (() => {
+        const song = document.getElementById('song');
+        const button = document.getElementById('music-btn');
+        const welcome = document.getElementById('welcome');
+ 
+        // نص الزر يتبع حالة الأغنية
+        song.addEventListener('play', () => button.textContent = '🔊 وقف الأغنية');
+        song.addEventListener('pause', () => button.textContent = '🔇 شغل الأغنية');
+        button.addEventListener('click', () => song.paused ? song.play() : song.pause());
+ 
+        // قصاصات الاحتفال
+        function celebrate() {
+            const colors = ['#C5A059', '#7E343F', '#5A0E1B', '#E5C17A', '#FFFFFF'];
+            for (let i = 0; i < 160; i++) {
+                const piece = document.createElement('span');
+                piece.className = 'confetti';
+                piece.style.left = Math.random() * 100 + '%';
+                piece.style.background = colors[i % colors.length];
+                piece.style.animationDelay = Math.random() * 2 + 's';
+                piece.style.animationDuration = 3 + Math.random() * 3 + 's';
+                piece.addEventListener('animationend', () => piece.remove());
+                document.body.appendChild(piece);
+            }
+        }
+ 
+        // المتصفحات تمنع الصوت قبل ما المستخدم يضغط، فنشغله مع زر الدخول
+        document.getElementById('enter').addEventListener('click', () => {
+            welcome.remove();
+            song.play().catch(() => {});
+            celebrate();
+        });
+    })();
+    </script>
 </body>
   <script>
         const items = document.querySelectorAll('.journey .reveal');
@@ -345,14 +385,14 @@ $('close').addEventListener('click', () => $('result').hidden = true);
         // ===== توقع الهدية =====
         // صور عشوائية تلف (حط روابطك)
         const spinImages = [
-            "https://i.postimg.cc/kgttm1Bx/9fdacaa5-bd87-4620-9b86-e9973b4e391e-1000x1000-Tr4CB9dtm1Zr-P2f-VQlv-KX3KZ6h-G0yn-Xh-AZ2ry7Ss.webp",
-            "https://i.postimg.cc/W394rgdr/6643.jpg",
-            "https://i.postimg.cc/8kJFWXbG/6db97e96-6130-4ff5-924e-3134cfb467aa-1000x1000-8Fu-Vhq-ERn-Kir-Y8ctx-CZn-F88MZLfypo-Cf-Xoc-MKWd-N.webp",
-            "https://i.postimg.cc/V6w7M0xP/Al-Sheikh-Stores-Apple-Watch-Series-11-GPS-46mm-Aluminium-Case-Rose-Gold-24431846-9818-4cc0-a66d-913.avif",
-            "https://i.postimg.cc/6QW2v9HW/shopping.webp"
+            "images/spin1.jpg",
+            "images/spin2.jpg",
+            "images/spin3.jpg",
+            "images/spin4.jpg",
+            "images/spin5.jpg"
         ];
         // الصورة الأخيرة اللي تطلع له
-        const giftImage = "https://i.postimg.cc/tgkRQWt3/Whats-App-Image-2026-12-22-at-9-42-39-PM.jpg";
+        const giftImage = "images/gift.jpg";
  
         // نحمل الصور من البداية عشان ما تعلق وقت اللف
         [...spinImages, giftImage].forEach((src) => { new Image().src = src; });
