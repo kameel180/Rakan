@@ -500,7 +500,8 @@ body:has(.journey) {
 
 /* الجوال: الصورة فوق والكلام تحت */
 @media (max-width: 650px) {
-     .landscape .img img {
+    /* صور البداية */
+    .landscape .img img {
         width: 100%;
         height: auto;
         aspect-ratio: 3 / 4;
@@ -524,6 +525,17 @@ body:has(.journey) {
         object-fit: contain;
         background: #6d2c36;
     }
+}
+@media (max-width: 650px) {
+    .messages { padding: 24px 8px; }
+
+    .slide {
+        height: 640px;
+        grid-template-columns: 100%;
+        grid-template-rows: 300px minmax(0, 1fr);
+    }
+
+    .message { padding: 14px; }
 }
 /* End Message */
 
